@@ -1,0 +1,335 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* ============================================================
+   SCANLINES — efecto CRT clásico del cyberpunk
+   Overlay fijo en toda la pantalla, no interactúa con el mouse
+   ============================================================ */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ============================================================
+   GLITCH — animación del título
+   ============================================================ */
+.glitch {
+  display: inline-block;
+  animation: glitch-anim 8s infinite;
+}
+
+@keyframes glitch-anim {
+  0%, 84%, 100% { transform: none; text-shadow: 0 0 12px #00e5ff80; }
+  85% { transform: translateX(-3px) skewX(-1deg); text-shadow: 3px 0 #ff2d78, 0 0 12px #00e5ff; }
+  86% { transform: translateX(3px)  skewX(1deg);  text-shadow: -3px 0 #00e5ff, 0 0 12px #ff2d78; }
+  87% { transform: none; text-shadow: 0 0 12px #00e5ff80; }
+  88% { transform: skewX(5deg); text-shadow: -2px 0 #ff00c8; }
+  89% { transform: none; text-shadow: 0 0 12px #00e5ff80; }
+}
+
+/* ============================================================
+   NEON TEXT HELPERS
+   ============================================================ */
+.neon-cyan   { color: #00e5ff; text-shadow: 0 0 8px #00e5ff, 0 0 20px #00e5ff50; }
+.neon-green  { color: #39ff14; text-shadow: 0 0 8px #39ff14, 0 0 20px #39ff1450; }
+.neon-yellow { color: #ffe600; text-shadow: 0 0 8px #ffe600, 0 0 20px #ffe60050; }
+.neon-red    { color: #ff2d78; text-shadow: 0 0 8px #ff2d78, 0 0 20px #ff2d7850; }
+.neon-mag    { color: #ff00c8; text-shadow: 0 0 8px #ff00c8, 0 0 20px #ff00c850; }
+
+/* ============================================================
+   JERSEY CARDS — neon border glow por tipo
+   ============================================================ */
+.jersey-card {
+  position: relative;
+  transition: box-shadow 0.3s;
+  border-radius: 4px;
+}
+
+/* Diagonal corner cut — trademark cyberpunk */
+.jersey-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 18px;
+  height: 18px;
+  background: #05050f;
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  z-index: 2;
+}
+
+.card-original {
+  background: linear-gradient(160deg, #030515 0%, #05050f 60%);
+  border: 1px solid #00e5ff;
+  box-shadow: 0 0 10px #00e5ff30, 0 0 25px #00e5ff15, inset 0 0 30px #00e5ff06;
+}
+.card-shallow {
+  background: linear-gradient(160deg, #120308 0%, #05050f 60%);
+  border: 1px solid #ff2d78;
+  box-shadow: 0 0 10px #ff2d7830, 0 0 25px #ff2d7815, inset 0 0 30px #ff2d7806;
+}
+.card-deep {
+  background: linear-gradient(160deg, #021208 0%, #05050f 60%);
+  border: 1px solid #39ff14;
+  box-shadow: 0 0 10px #39ff1430, 0 0 25px #39ff1415, inset 0 0 30px #39ff1406;
+}
+.card-new {
+  background: linear-gradient(160deg, #0f0b00 0%, #05050f 60%);
+  border: 1px solid #ffe600;
+  box-shadow: 0 0 10px #ffe60030, 0 0 25px #ffe60015, inset 0 0 30px #ffe60006;
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge-original {
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid #00e5ff70;
+  color: #00e5ff;
+  text-shadow: 0 0 6px #00e5ff;
+}
+.badge-shallow {
+  background: rgba(255, 45, 120, 0.1);
+  border: 1px solid #ff2d7870;
+  color: #ff2d78;
+  text-shadow: 0 0 6px #ff2d78;
+}
+.badge-deep {
+  background: rgba(57, 255, 20, 0.1);
+  border: 1px solid #39ff1470;
+  color: #39ff14;
+  text-shadow: 0 0 6px #39ff14;
+}
+.badge-new {
+  background: rgba(255, 230, 0, 0.1);
+  border: 1px solid #ffe60070;
+  color: #ffe600;
+  text-shadow: 0 0 6px #ffe600;
+}
+
+/* ============================================================
+   CYBERPUNK BUTTONS — clip angular + neon glow
+   ============================================================ */
+.cyber-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  font-family: 'Courier New', 'Lucida Console', monospace;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.18s;
+  border: none;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+.cyber-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+.cyber-btn-new {
+  background: linear-gradient(135deg, #2a2200 60%, #1c1600);
+  color: #ffe600;
+  box-shadow: 0 0 8px #ffe60020, inset 0 0 8px #ffe60008;
+  outline: 1px solid #ffe60055;
+  outline-offset: -1px;
+}
+.cyber-btn-new:hover:not(:disabled) {
+  background: linear-gradient(135deg, #3c3000 60%, #2a2200);
+  box-shadow: 0 0 18px #ffe60060, inset 0 0 14px #ffe60015;
+  text-shadow: 0 0 10px #ffe600;
+}
+
+.cyber-btn-shallow {
+  background: linear-gradient(135deg, #2a0012 60%, #1c000c);
+  color: #ff2d78;
+  box-shadow: 0 0 8px #ff2d7820, inset 0 0 8px #ff2d7808;
+  outline: 1px solid #ff2d7855;
+  outline-offset: -1px;
+}
+.cyber-btn-shallow:hover {
+  background: linear-gradient(135deg, #3c0019 60%, #2a0012);
+  box-shadow: 0 0 18px #ff2d7860, inset 0 0 14px #ff2d7815;
+  text-shadow: 0 0 10px #ff2d78;
+}
+
+.cyber-btn-deep {
+  background: linear-gradient(135deg, #002d05 60%, #001e03);
+  color: #39ff14;
+  box-shadow: 0 0 8px #39ff1420, inset 0 0 8px #39ff1408;
+  outline: 1px solid #39ff1455;
+  outline-offset: -1px;
+}
+.cyber-btn-deep:hover {
+  background: linear-gradient(135deg, #003f07 60%, #002d05);
+  box-shadow: 0 0 18px #39ff1460, inset 0 0 14px #39ff1415;
+  text-shadow: 0 0 10px #39ff14;
+}
+
+.cyber-btn-danger {
+  background: linear-gradient(135deg, #2a0020 60%, #1c0016);
+  color: #ff00c8;
+  box-shadow: 0 0 8px #ff00c820, inset 0 0 8px #ff00c808;
+  outline: 1px solid #ff00c855;
+  outline-offset: -1px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}
+.cyber-btn-danger:hover {
+  background: linear-gradient(135deg, #3c002e 60%, #2a0020);
+  box-shadow: 0 0 18px #ff00c860, inset 0 0 14px #ff00c815;
+  text-shadow: 0 0 10px #ff00c8;
+}
+
+/* ============================================================
+   CYBERPUNK INPUTS
+   ============================================================ */
+.cyber-input {
+  background: #020210;
+  border: 1px solid #1e1e40;
+  color: #c0c0f0;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 2px;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cyber-input:focus {
+  outline: none;
+  border-color: #00e5ff;
+  box-shadow: 0 0 10px #00e5ff35;
+}
+.cyber-input-danger:focus {
+  border-color: #ff00c8;
+  box-shadow: 0 0 10px #ff00c835;
+}
+.cyber-input::placeholder { color: #303060; }
+
+/* ============================================================
+   JERSEY SHAPE — V-neck más angular / futurista
+   ============================================================ */
+.jersey-shape {
+  width: 84px;
+  height: 94px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(
+    0% 10%,
+    20% 0%,
+    33% 18%,
+    50% 25%,
+    67% 18%,
+    80% 0%,
+    100% 10%,
+    100% 100%,
+    0% 100%
+  );
+}
+
+.jersey-number {
+  font-size: 30px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: 'Impact', 'Arial Black', Arial, sans-serif;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 2px 5px rgba(0, 0, 0, 0.9);
+  margin-top: 18px;
+  user-select: none;
+}
+
+/* ============================================================
+   SPINNER — dual color cyberpunk
+   ============================================================ */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 230, 0, 0.08);
+  border-top-color: #ffe600;
+  border-right-color: #ff2d78;
+  border-radius: 50%;
+  animation: spin 0.55s linear infinite;
+  box-shadow: 0 0 14px #ffe60040;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   MUTATED FLASH — neon burst cuando la referencia se muta
+   ============================================================ */
+@keyframes flash-warning {
+  0%   { }
+  20%  {
+    box-shadow: 0 0 20px #ff2d78,
+                0 0 40px #ff2d78,
+                0 0 70px #ff2d7850,
+                inset 0 0 20px #ff2d7825;
+  }
+  50%  {
+    box-shadow: 0 0 12px #ff00c8,
+                0 0 28px #ff00c840,
+                inset 0 0 12px #ff00c812;
+  }
+  100% { }
+}
+
+.jersey-card.mutated {
+  animation: flash-warning 0.85s ease;
+}
+
+/* ============================================================
+   DECORATIVE LINES
+   ============================================================ */
+.neon-line-cyan {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #00e5ff 50%, transparent 100%);
+  opacity: 0.35;
+}
+.neon-line-red {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #ff2d78 50%, transparent 100%);
+  opacity: 0.35;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1e1e40; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #00e5ff30; }

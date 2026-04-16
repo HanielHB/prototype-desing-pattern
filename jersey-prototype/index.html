@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patrón Prototype — CYBER_JERSEY.SYS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'cp': {
+                'bg':     '#05050f',
+                'surf':   '#08081a',
+                'surf2':  '#0d0d22',
+                'line':   '#1e1e40',
+                'line2':  '#141430',
+                'cyan':   '#00e5ff',
+                'mag':    '#ff00c8',
+                'yellow': '#ffe600',
+                'neon':   '#39ff14',
+                'danger': '#ff2d78',
+                'text':   '#b0b0e0',
+                'muted':  '#484878',
+                'faint':  '#282848',
+              }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+
+  <body class="bg-cp-bg text-cp-text min-h-screen" style="font-family:'Courier New',monospace">
+
+    <!-- ====================================================
+         HEADER
+         ==================================================== -->
+    <header class="relative border-b border-cp-line px-6 py-4 flex items-center justify-between overflow-hidden">
+      <!-- Neon top line -->
+      <div class="neon-line-cyan absolute top-0 left-0 right-0"></div>
+
+      <div>
+        <h1 class="text-xl font-bold tracking-widest uppercase">
+          <span class="text-cp-muted text-base mr-1">◈</span>
+          <span class="glitch neon-cyan">PATRÓN PROTOTYPE</span>
+          <span class="text-cp-muted text-sm font-normal ml-3 tracking-normal normal-case">
+            — Sistema de Camisetas Deportivas
+          </span>
+        </h1>
+        <p class="text-cp-muted text-xs mt-1" style="letter-spacing:0.05em">
+          <span class="text-cp-cyan">▶</span>
+          DEMO_MODE: <span class="text-cp-yellow">new()</span> //
+          <span class="text-cp-danger">shallow_clone()</span> //
+          <span class="text-cp-neon">deep_clone()</span>
+        </p>
+      </div>
+
+      <!-- Legend -->
+      <div class="hidden md:flex gap-5 text-[11px] text-cp-muted shrink-0">
+        <span class="flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-cp-cyan" style="box-shadow:0 0 6px #00e5ff"></span>
+          <span class="text-cp-cyan">ORIGINAL</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-cp-yellow" style="box-shadow:0 0 6px #ffe600"></span>
+          <span class="text-cp-yellow">NEW</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-cp-danger" style="box-shadow:0 0 6px #ff2d78"></span>
+          <span class="text-cp-danger">SHALLOW</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-cp-neon" style="box-shadow:0 0 6px #39ff14"></span>
+          <span class="text-cp-neon">DEEP</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- ====================================================
+         MAIN — 3 columnas
+         ==================================================== -->
+    <main class="grid grid-cols-1 lg:grid-cols-[268px_332px_1fr] gap-5 p-5"
+          style="min-height:calc(100vh - 77px)">
+
+      <!-- =================================================
+           PANEL 1 — Prototipo Base
+           ================================================= -->
+      <section class="flex flex-col gap-4">
+        <h2 class="text-[10px] font-bold uppercase tracking-widest text-cp-muted flex items-center gap-2">
+          <span class="text-cp-cyan">◈</span> PROTOTIPO_BASE.DAT
+        </h2>
+
+        <!-- Tarjeta inyectada por ui.ts -->
+        <div id="base-jersey-container"></div>
+
+        <!-- Explicación -->
+        <div class="border border-cp-line rounded p-3 text-xs text-cp-muted leading-relaxed space-y-2"
+             style="background:#06061a">
+          <p>
+            Esta camiseta es el
+            <span class="text-cp-cyan" style="text-shadow:0 0 6px #00e5ff60">prototipo</span>.
+            Instanciada <strong class="text-cp-text">una sola vez</strong> con
+            <code style="color:#ffe600;background:#1a1500;padding:1px 4px;border-radius:2px">new</code>.
+          </p>
+          <p>
+            Los clones no llaman al constructor —
+            <strong class="text-cp-text">instantáneos</strong>, sin costo.
+          </p>
+          <p class="text-cp-danger" style="border-top:1px solid #1e1e40;padding-top:8px;text-shadow:0 0 6px #ff2d7840">
+            ⚠ Modifica la <code style="background:#1a0008;padding:1px 4px">marca</code>
+            de un clon superficial y esta tarjeta también cambiará —
+            comparten la misma referencia al objeto
+            <code style="background:#1a0008;padding:1px 4px">detalles</code>.
+          </p>
+        </div>
+
+        <!-- Diagrama en memoria -->
+        <div class="border border-cp-line rounded p-3 text-[11px] text-cp-muted"
+             style="background:#06061a;font-family:'Courier New',monospace">
+          <p class="text-cp-faint mb-1">// EN MEMORIA:</p>
+          <p class="text-cp-cyan">proto.detalles</p>
+          <p class="pl-3" style="color:#404068">↑ misma ref</p>
+          <p class="text-cp-danger">shallow.detalles</p>
+          <p class="pl-3 text-cp-neon">≠</p>
+          <p class="text-cp-neon">deep.detalles</p>
+        </div>
+      </section>
+
+      <!-- =================================================
+           PANEL 2 — Controles
+           ================================================= -->
+      <section class="flex flex-col gap-4">
+        <h2 class="text-[10px] font-bold uppercase tracking-widest text-cp-muted flex items-center gap-2">
+          <span class="text-cp-cyan">◈</span> CONTROL_PANEL.SYS
+        </h2>
+
+        <!-- Inputs jugador -->
+        <div class="border border-cp-line rounded p-4 flex flex-col gap-3"
+             style="background:#06061a">
+          <label class="flex flex-col gap-1 text-[11px]">
+            <span class="text-cp-muted uppercase tracking-wider">
+              <span class="text-cp-cyan">▸</span> PLAYER_NAME
+            </span>
+            <input id="input-nombre" type="text" value="Lionel Messi"
+                   class="cyber-input" />
+          </label>
+          <label class="flex flex-col gap-1 text-[11px]">
+            <span class="text-cp-muted uppercase tracking-wider">
+              <span class="text-cp-cyan">▸</span> JERSEY_NUM
+            </span>
+            <input id="input-numero" type="number" value="10" min="1" max="99"
+                   class="cyber-input" />
+          </label>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="flex flex-col gap-2">
+
+          <button id="btn-new" class="cyber-btn cyber-btn-new">
+            [EXEC] new Camiseta()
+            <span class="block text-[10px] opacity-60 font-normal mt-0.5">
+              Llama al constructor — latencia simulada 1.5s
+            </span>
+          </button>
+
+          <div>
+            <button id="btn-shallow" class="cyber-btn cyber-btn-shallow">
+              [EXEC] clonarSuperficial()
+              <span class="block text-[10px] opacity-60 font-normal mt-0.5">
+                Object.assign — instantáneo, REFERENCIA COMPARTIDA
+              </span>
+            </button>
+            <p class="text-[10px] text-cp-danger mt-1 px-1"
+               style="text-shadow:0 0 4px #ff2d7840">
+              ⚠ clon.detalles === proto.detalles
+            </p>
+          </div>
+
+          <button id="btn-deep" class="cyber-btn cyber-btn-deep">
+            [EXEC] clonarProfundo()
+            <span class="block text-[10px] opacity-60 font-normal mt-0.5">
+              structuredClone — instantáneo, objeto independiente
+            </span>
+          </button>
+        </div>
+
+        <!-- Demo de mutación -->
+        <div class="border rounded p-4 flex flex-col gap-3"
+             style="background:#08010f;border-color:#ff00c840">
+          <div class="neon-line-red mb-1"></div>
+          <p class="text-[10px] uppercase tracking-widest text-cp-mag">
+            <span class="text-cp-mag">◈</span> MUTATION_DEMO.EXE
+          </p>
+          <p class="text-[10px] text-cp-muted leading-relaxed">
+            Inyecta nueva <code style="background:#1a001a;padding:1px 4px;color:#ff00c8">marca</code>
+            en clones superficiales. Observa cómo el
+            <span class="text-cp-cyan">prototipo base</span>
+            también se muta (flash naranja).
+          </p>
+          <label class="flex flex-col gap-1 text-[11px]">
+            <span class="text-cp-muted uppercase tracking-wider">
+              <span class="text-cp-mag">▸</span> INJECT_MARCA
+            </span>
+            <input id="input-marca" type="text"
+                   placeholder="ej: Puma, Adidas, Under Armour..."
+                   class="cyber-input cyber-input-danger" />
+          </label>
+          <button id="btn-cambiar-marca" class="cyber-btn cyber-btn-danger">
+            [INJECT] mutation.exec() → observe_cascade
+          </button>
+        </div>
+
+        <!-- Log de rendimiento -->
+        <div class="border border-cp-line rounded p-3" style="background:#06061a">
+          <p class="text-[10px] uppercase tracking-widest text-cp-muted mb-2">
+            <span class="text-cp-cyan">◈</span> PERF_LOG.OUT
+          </p>
+          <div id="perf-log"
+               class="text-[11px] space-y-1 max-h-36 overflow-y-auto"
+               style="font-family:'Courier New',monospace">
+            <div style="color:#303058">— awaiting_input —</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================
+           PANEL 3 — Zona de Jugadores
+           ================================================= -->
+      <section class="flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[10px] font-bold uppercase tracking-widest text-cp-muted flex items-center gap-2">
+            <span class="text-cp-cyan">◈</span> PLAYER_ZONE.DAT
+          </h2>
+          <button id="btn-limpiar"
+                  class="text-[10px] uppercase tracking-wider text-cp-muted hover:text-cp-cyan border border-cp-line hover:border-cp-cyan rounded px-3 py-1 transition-all"
+                  style="font-family:'Courier New',monospace">
+            [CLR] flush_all
+          </button>
+        </div>
+
+        <!-- Grid de tarjetas -->
+        <div id="jerseys-grid" class="grid grid-cols-2 xl:grid-cols-3 gap-4 auto-rows-min"></div>
+
+        <!-- Estado vacío -->
+        <div id="empty-state" class="text-center py-20 text-cp-faint">
+          <p class="text-4xl mb-4 opacity-30">▣</p>
+          <p class="text-xs uppercase tracking-widest text-cp-muted">PLAYER_ZONE vacía</p>
+          <p class="text-[10px] mt-2" style="color:#282848">
+            Ejecuta una acción en CONTROL_PANEL
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
